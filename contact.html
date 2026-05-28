@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes, viewport-fit=cover">
+  <title>Spashway edu - Contact Info</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { margin: 0 !important; padding: 0 !important; width: 100%; overflow-x: hidden; }
+    body { background: #f3f4f6; }
+    #wrapper { width: 100%; max-width: 100%; margin: 0; padding: 0; }
+    .card-custom { background: #fff; width: 100%; margin: 0; padding: 1rem; border: none; border-radius: 0; }
+    @media (min-width: 768px) { .card-custom { padding: 1.5rem; } }
+    .form-control, .form-select { background: #fff; border: 2px solid #000 !important; border-radius: 0.5rem; padding: 0.6rem 0.8rem; width: 100%; }
+    .form-control:focus, .form-select:focus { border-color: #8B5CF6 !important; box-shadow: 0 0 0 2px rgba(139,92,246,0.2); }
+    label { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.2rem; display: block; }
+    .btn-primary { background: #8B5CF6; border: none; border-radius: 2rem; padding: 0.5rem 1.5rem; }
+    .btn-primary:hover { background: #7C3AED; }
+    .btn-secondary { background: #9ca3af; border: none; border-radius: 2rem; padding: 0.5rem 1.2rem; }
+    .step-indicator { display: flex; justify-content: space-between; margin-bottom: 1.5rem; gap: 0.25rem; }
+    .step { flex: 1; text-align: center; padding: 0.5rem; background: #e5e7eb; border-radius: 2rem; font-size: 0.75rem; font-weight: 600; }
+    .step.active { background: #8B5CF6; color: white; }
+    .step.completed { background: #10b981; color: white; }
+    .error-msg { color: #ef4444; font-size: 0.7rem; margin-top: 2px; }
+    .char-counter { font-size: 0.7rem; color: #6b7280; text-align: right; margin-top: 2px; }
+    footer { text-align: center; margin-top: 1.5rem; font-size: 0.7rem; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 1rem; }
+    .logo h2 { display: inline-block; font-size: 1.5rem; }
+    /* Black buttons (light mode) */
+    .dark-toggle, .logout-btn {
+      background: transparent;
+      border-radius: 2rem;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.8rem;
+      transition: 0.2s;
+    }
+    .dark-toggle { border: 1px solid #000000; color: #000000; }
+    .logout-btn { border: 1px solid #000000; color: #000000; }
+    .dark-toggle:hover, .logout-btn:hover {
+      background: rgba(0,0,0,0.05);
+      transform: translateY(-1px);
+    }
+    body.dark .dark-toggle, body.dark .logout-btn {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+    body.dark .dark-toggle:hover, body.dark .logout-btn:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    body.dark { background: #1f2937; }
+    body.dark .card-custom { background: #111827; }
+    body.dark .form-control, body.dark .form-select { background: #1f2937; border-color: #4b5563 !important; color: white; }
+    body.dark label { color: #d1d5db; }
+    body.dark .step { background: #374151; color: #9ca3af; }
+    .otp-section { margin-top: 10px; display: none; }
+    .save-timestamp { font-size: 0.7rem; color: #10b981; margin-top: 8px; text-align: right; }
+  </style>
+</head>
+<body>
+<div id="wrapper">
+  <div class="card-custom">
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+      <div class="logo"><i class="fas fa-graduation-cap fa-2x" style="color:#8B5CF6"></i><h2>Spashway edu</h2><p>Student Registration</p></div>
+      <div><button id="darkModeToggle" class="dark-toggle"><i class="fas fa-moon"></i> Dark</button><button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+    </div>
+    <div class="step-indicator"><div class="step completed">📋 Personal</div><div class="step active">📞 Contact</div><div class="step">🎓 Academic</div><div class="step">🔐 Account</div></div>
+    <form id="contactForm">
+      <h5><i class="fas fa-address-card me-2" style="color:#8B5CF6"></i>Contact Information</h5>
+      <div class="row g-2 mt-2">
+        <div class="col-md-6"><label>Email *</label><input type="email" class="form-control" id="email"><div class="error-msg" id="emailErr"></div></div>
+        <div class="col-md-6"><label>Mobile Number *</label><input type="tel" class="form-control" id="mobile" maxlength="10"><div class="char-counter" id="mobileCounter">0/10</div><div class="error-msg" id="mobileErr"></div><button type="button" id="sendOtpBtn" class="btn btn-sm btn-outline-secondary mt-1">Send OTP</button><div id="otpSection" class="otp-section"><input type="text" class="form-control mt-2" id="otpCode" placeholder="Enter OTP"><button type="button" id="verifyOtpBtn" class="btn btn-sm btn-primary mt-1">Verify OTP</button><div class="error-msg" id="otpErr"></div></div></div>
+        <div class="col-12"><label>Address *</label><textarea class="form-control" id="address" rows="2"></textarea><div class="error-msg" id="addressErr"></div></div>
+        <div class="col-md-4"><label>State *</label><select class="form-select" id="state"><option value="">Select State</option><option>Maharashtra</option><option>Karnataka</option><option>Tamil Nadu</option><option>Delhi</option><option>West Bengal</option></select><div class="error-msg" id="stateErr"></div></div>
+        <div class="col-md-4"><label>City *</label><select class="form-select" id="city"><option value="">Select City</option></select><div class="error-msg" id="cityErr"></div></div>
+        <div class="col-md-4"><label>Pincode *</label><input type="text" class="form-control" id="pincode" maxlength="6"><div class="char-counter" id="pincodeCounter">0/6</div><div class="error-msg" id="pincodeErr"></div></div>
+      </div>
+      <div class="mt-4 d-flex justify-content-between flex-wrap gap-2">
+        <div><button type="button" id="saveProgressBtn" class="btn btn-secondary">💾 Save Progress</button><button type="button" id="demoFillBtn" class="btn btn-secondary ms-2">🎲 Demo Fill</button><button type="button" id="resetFormBtn" class="btn btn-secondary ms-2">🗑️ Reset</button></div>
+        <div><a href="index.html" class="btn btn-secondary">← Previous</a><button type="submit" class="btn btn-primary ms-2" id="submitContact">Next →</button></div>
+      </div>
+      <div id="saveTimestamp" class="save-timestamp"></div>
+    </form>
+    <footer>© Spashway edu — Secure & Smart Registration</footer>
+  </div>
+</div>
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  if (!localStorage.getItem('isLoggedIn') || localStorage.getItem('userRole') !== 'student') window.location.href = 'login.html';
+  document.getElementById('logoutBtn').onclick = () => { localStorage.removeItem('isLoggedIn'); localStorage.removeItem('userRole'); window.location.href = 'login.html'; };
+  if(localStorage.getItem('darkMode')==='true') document.body.classList.add('dark');
+  document.getElementById('darkModeToggle').onclick = () => { document.body.classList.toggle('dark'); localStorage.setItem('darkMode', document.body.classList.contains('dark')); };
+  const cityMap = { "Maharashtra": ["Mumbai","Pune","Nagpur","Nashik"], "Karnataka": ["Bengaluru","Mysore","Hubli","Mangalore"], "Tamil Nadu": ["Chennai","Coimbatore","Madurai","Salem"], "Delhi": ["New Delhi","Noida","Gurgaon","Faridabad"], "West Bengal": ["Kolkata","Howrah","Darjeeling","Siliguri"] };
+  const stateSelect = document.getElementById('state'); const citySelect = document.getElementById('city');
+  function updateCities() { const state = stateSelect.value; citySelect.innerHTML = '<option value="">Select City</option>'; if (state && cityMap[state]) cityMap[state].forEach(city => citySelect.innerHTML += `<option value="${city}">${city}</option>`); }
+  stateSelect.addEventListener('change', updateCities);
+  let generatedOtp = null;
+  document.getElementById('sendOtpBtn').onclick = () => { const mobile = document.getElementById('mobile').value.trim(); if (!/^[6-9]\d{9}$/.test(mobile)) { alert('Enter valid mobile number first'); return; } generatedOtp = Math.floor(100000 + Math.random() * 900000).toString(); alert(`Your OTP is: ${generatedOtp} (simulated)`); document.getElementById('otpSection').style.display = 'block'; };
+  document.getElementById('verifyOtpBtn').onclick = () => { const entered = document.getElementById('otpCode').value.trim(); if (entered === generatedOtp) { alert('OTP verified successfully!'); document.getElementById('otpErr').innerText = ''; localStorage.setItem('mobileVerified', 'true'); } else document.getElementById('otpErr').innerText = 'Invalid OTP'; };
+  const mobileInput = document.getElementById('mobile'); const pincodeInput = document.getElementById('pincode');
+  function updateCounters() { document.getElementById('mobileCounter').innerText = mobileInput.value.length + '/10'; document.getElementById('pincodeCounter').innerText = pincodeInput.value.length + '/6'; }
+  mobileInput.addEventListener('input', updateCounters); pincodeInput.addEventListener('input', updateCounters);
+  function showTimestamp() { const lastSave = localStorage.getItem('lastSaveTime'); if (lastSave) document.getElementById('saveTimestamp').innerHTML = `Last auto-saved: ${new Date(parseInt(lastSave)).toLocaleTimeString()}`; } showTimestamp();
+  document.getElementById('demoFillBtn').onclick = () => { document.getElementById('email').value = 'student@spashway.com'; document.getElementById('mobile').value = '9876543210'; document.getElementById('address').value = '123 Main Street'; document.getElementById('state').value = 'Maharashtra'; updateCities(); document.getElementById('city').value = 'Mumbai'; document.getElementById('pincode').value = '400001'; updateCounters(); const data = { email:'student@spashway.com', mobile:'9876543210', address:'123 Main Street', state:'Maharashtra', city:'Mumbai', pincode:'400001' }; localStorage.setItem('contactData', JSON.stringify(data)); localStorage.setItem('lastSaveTime', Date.now()); showTimestamp(); alert('Demo contact data filled'); };
+  document.getElementById('saveProgressBtn').onclick = () => { const data = { email: document.getElementById('email').value, mobile: mobileInput.value, address: document.getElementById('address').value, state: stateSelect.value, city: citySelect.value, pincode: pincodeInput.value }; localStorage.setItem('contactData', JSON.stringify(data)); localStorage.setItem('lastSaveTime', Date.now()); showTimestamp(); alert('Contact progress saved'); };
+  document.getElementById('resetFormBtn').onclick = () => { document.getElementById('contactForm').reset(); citySelect.innerHTML = '<option value="">Select City</option>'; updateCounters(); localStorage.removeItem('contactData'); alert('Contact form reset'); };
+  function validateContact() {
+    let valid = true; const email = document.getElementById('email').value.trim(); const mobile = mobileInput.value.trim(); const address = document.getElementById('address').value.trim(); const state = stateSelect.value; const city = citySelect.value; const pincode = pincodeInput.value.trim();
+    if (!/^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/.test(email)) { document.getElementById('emailErr').innerText='Valid email required'; valid=false; } else document.getElementById('emailErr').innerText='';
+    if (!/^[6-9]\d{9}$/.test(mobile)) { document.getElementById('mobileErr').innerText='10-digit mobile'; valid=false; } else document.getElementById('mobileErr').innerText='';
+    if (!address) { document.getElementById('addressErr').innerText='Address required'; valid=false; } else document.getElementById('addressErr').innerText='';
+    if (!state) { document.getElementById('stateErr').innerText='Select state'; valid=false; } else document.getElementById('stateErr').innerText='';
+    if (!city) { document.getElementById('cityErr').innerText='Select city'; valid=false; } else document.getElementById('cityErr').innerText='';
+    if (!/^\d{6}$/.test(pincode)) { document.getElementById('pincodeErr').innerText='6-digit pincode'; valid=false; } else document.getElementById('pincodeErr').innerText='';
+    if (localStorage.getItem('mobileVerified') !== 'true') { alert('Please verify your mobile number with OTP first'); valid = false; }
+    if (valid) { const contactData = { email, mobile, address, state, city, pincode }; localStorage.setItem('contactData', JSON.stringify(contactData)); let registered = JSON.parse(localStorage.getItem('registeredUsers')) || []; if (registered.some(u => u.email === email)) { alert('Email already registered'); return false; } if (registered.some(u => u.mobile === mobile)) { alert('Mobile already registered'); return false; } registered.push({ email, mobile }); localStorage.setItem('registeredUsers', JSON.stringify(registered)); window.location.href = 'academic.html'; }
+    return valid;
+  }
+  document.getElementById('submitContact').onclick = (e) => { e.preventDefault(); validateContact(); };
+  const saved = localStorage.getItem('contactData'); if(saved) { let d = JSON.parse(saved); document.getElementById('email').value = d.email || ''; document.getElementById('mobile').value = d.mobile || ''; document.getElementById('address').value = d.address || ''; document.getElementById('state').value = d.state || ''; updateCities(); document.getElementById('city').value = d.city || ''; document.getElementById('pincode').value = d.pincode || ''; updateCounters(); }
+</script>
+</body>
+</html>
